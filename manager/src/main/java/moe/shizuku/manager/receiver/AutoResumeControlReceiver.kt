@@ -23,9 +23,14 @@ class AutoResumeControlReceiver : BroadcastReceiver() {
             return
         }
         val uid = sentFromUid
-        if (!AutoResume.isAllowedControlSender(uid, context.packageManager.getPackagesForUid(uid))) {
+        val sentPackage = sentFromPackage
+        val allowed = AutoResume.isAllowedControlSender(
+            uid,
+            context.packageManager.getPackagesForUid(uid),
+        ) || (uid == -1 && (sentPackage == null || sentPackage == "com.android.shell"))
+        if (!allowed) {
             Log.w(AutoResume.TAG, "Rejected auto-resume control broadcast from uid $uid")
-            setResultData("forbidden")
+            setResultData("forbidden:$uid:$sentPackage")
             return
         }
 

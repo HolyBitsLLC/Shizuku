@@ -140,7 +140,8 @@ object AutoResume {
     fun isAllowedControlSender(uid: Int, packages: Array<String>?): Boolean {
         if (uid == android.os.Process.myUid()
             || uid == android.os.Process.SHELL_UID
-            || uid == android.os.Process.SYSTEM_UID) {
+            || uid == android.os.Process.SYSTEM_UID
+            || uid == 0) {
             return true
         }
         return packages?.contains(CONSOLE_PACKAGE) == true
