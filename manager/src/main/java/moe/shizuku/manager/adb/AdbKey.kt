@@ -279,7 +279,6 @@ class PreferenceAdbKeyStore(private val preference: SharedPreferences) : AdbKeyS
 
     fun hasKey(): Boolean = preference.contains(preferenceKey)
 }
-}
 
 const val ANDROID_PUBKEY_MODULUS_SIZE = 2048 / 8
 const val ANDROID_PUBKEY_MODULUS_SIZE_WORDS = ANDROID_PUBKEY_MODULUS_SIZE / 4
