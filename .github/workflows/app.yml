@@ -53,3 +53,4 @@ jobs:
           name: ${{ steps.buildWithGradle.outputs.releaseName }}
           path: "manager/build/outputs"
           compression-level: 9
+          retention-days: 3
